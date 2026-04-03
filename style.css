@@ -1,18 +1,43 @@
+body, html{
+    background: linear-gradient(hsl(0, 1%, 33%), hsl(0, 0%, 53%));
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    margin: 0;
+}
+
 #calcScreen{
-    background-color: green;
+    box-sizing: border-box;
+    padding-left: 2%;
+    padding-right: 2%;
+    font-family: 'VT323', monospace;
+    font-size: large;
+    font-size: 1.5vw;
+    background-color: hsl(120, 72%, 24%);
     width: 40vw;
     aspect-ratio: 1/1;
     user-select: none;
+    border: 15px solid rgb(174, 174, 174);
+    border-radius: 30px;
+    color: hsl(120, 82%, 48%);
+    margin: 3vw;
 }
 
 #calcScreen > p{
+    overflow: hidden;
+    margin-left: 10%;
     white-space: pre;
     height: 6.25%;
     margin: 0;
 }
 
+#heading{
+    text-align: center;
+}
+
 #commandLine{
-    background-color: lime;
+    background-color: hsl(120, 82%, 48%);
+    color: hsl(140, 74%, 12%);
+    font-weight: bold;
 }
 
 #whole{
@@ -20,27 +45,40 @@
 }
 
 #keys{
+    padding: 7%;
+    box-sizing: border-box;
     display: flex;
+    gap: 30%;
 }
 
 #numbers{
-    display: flex;
-    flex-wrap: wrap;
-    flex-direction: row;
-    width: 20vw;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3%;
 }
 #numbers > button{
-    width: 33.33%;
     aspect-ratio: 1/1;
 }
 
 #operations{
-    display: flex;
-    flex-wrap: wrap;
-    flex-direction: row;
-    width: 13.3333vw;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3%;
 }
 #operations > button{
-    width: 50%;
     aspect-ratio: 1/1;
+}
+
+button{
+    border: 8px solid rgb(174, 174, 174);
+    border-radius: 25px;
+    background: linear-gradient(hsl(0, 0%, 72%), hsl(0, 7%, 81%));
+    font-size: 3vh;
+    font-weight: bold;
+    font-family: 'Special Elite', monospace;
+}
+
+button:active{
+    background: linear-gradient(hsl(0, 0%, 54%), hsl(0, 3%, 66%));
+    border: 8px solid rgb(152, 152, 152);
 }

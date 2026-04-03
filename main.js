@@ -17,10 +17,12 @@ for(let i = 0; i < 11; i++){
 
 for(let i = 2; i < 7; i++){
     operButtons[i].addEventListener("click", () => {
+        if(commandLine.textContent.endsWith(' ')) return;
         commandLine.textContent += " " + operButtons[i].textContent + " ";
     })
 }
 operButtons[7].addEventListener("click", () => {
+    if(!commandLine.textContent.endsWith(' ')) return;
     commandLine.textContent += operButtons[7].textContent + " ";
 })
 
@@ -31,15 +33,23 @@ delButton.addEventListener("click", () => {
     else commandLine.textContent = commandLine.textContent.slice(0, -1);
 })
 
+clearButton.addEventListener("click", () => {
+    const linesToDelete = document.querySelectorAll(".deleteable");
+    linesToDelete.forEach(element => element.remove())
+    commandLine.textContent = "> ";
+})
+
 resultBtn.addEventListener("click", () =>{
     const expression = commandLine.textContent;
+    if(expression.length == 2) return;
     const string = translateString(expression);
     commandLine.textContent = string;
 
-    if(calcScreen.childElementCount >= 16) calcScreen.removeChild(calcScreen.children[0]);
+    if(calcScreen.childElementCount >= 13) calcScreen.removeChild(calcScreen.children[3]);
     const previousLine = document.createElement('p');
     let tempString = expression.split(' ');
-    tempString[0] = "   ";
+    tempString[0] = "  ";
     previousLine.textContent = tempString.join('');
+    previousLine.className = "deleteable";
     calcScreen.insertBefore(previousLine, commandLine);
 });
