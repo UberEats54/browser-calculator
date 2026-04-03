@@ -1,0 +1,46 @@
+#calcScreen{
+    background-color: green;
+    width: 40vw;
+    aspect-ratio: 1/1;
+    user-select: none;
+}
+
+#calcScreen > p{
+    white-space: pre;
+    height: 6.25%;
+    margin: 0;
+}
+
+#commandLine{
+    background-color: lime;
+}
+
+#whole{
+    display: flex;
+}
+
+#keys{
+    display: flex;
+}
+
+#numbers{
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    width: 20vw;
+}
+#numbers > button{
+    width: 33.33%;
+    aspect-ratio: 1/1;
+}
+
+#operations{
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    width: 13.3333vw;
+}
+#operations > button{
+    width: 50%;
+    aspect-ratio: 1/1;
+}
